@@ -17,8 +17,8 @@ For the both scripts above, you might have to adapt the filename parameter, usin
 
 If you want to stop the collection, you can use the following scripts:
 
-**TraceQueryStop.xmla**: stop queries collection
-**TraceProcessStop.xmla**: stop processing events collection
+**TraceQueryStop.xmla**: stop queries collection.
+**TraceProcessStop.xmla**: stop processing events collection.
 
 ## Automatic collection
 The property AutoRestart automatically restart the collection of extended events when the service starts. 
