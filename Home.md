@@ -12,6 +12,7 @@ The file name you specify is automatically extended with a numeric suffix that m
 
 **TraceQuery.xmla**: start queries collection by only intercepting the QueryEnd event.
 **TraceProcess.xmla**: start processing events collection by only intercepting the CommandEnd and ProgressReportEnd event.
+
 For the both scripts above, you might have to adapt the filename parameter, using an existing directory for the filename.
 
 If you want to stop the collection, you can use the following scripts.
@@ -21,18 +22,6 @@ If you want to stop the collection, you can use the following scripts.
 ## Automatic collection
 The property AutoRestart automatically restart the collection of extended events when the service starts. 
 You can check the state of this property using the DISCOVER_TRACES DMV in Analysis Services.
-
-**TO BE REMOVED**
-By now, there is a T-SQL script polling the DISCOVER_TRACES DMV in Analysis Services and starting a SQL Server Job Agent that executes the XMLA script if the corresponding trace is not active.
-In order to use the following script in a SQL Server Agent job, you have to create the following jobs in SQL Server Agent first, which are all jobs with a single step of type SQL Server Analysis Services Command, including the corresponding XMLA syntax:
-* Start Trace Process: TraceProcess.xmla
-* Start Trace Query: TraceQuery.xmla
-* Stop Trace Process: TraceProcessStop.xmla
-* Stop Trace Query: TraceQueryStop.xmla
-
-The PollAndStartTraceJobs.sql script can be included in a SQL Server Agent job that you can schedule at a regular frequency.
-
-**END OF TO BE REMOVED**
 
 ## Archive Extended Events files
 At the moment, there is no automatic archive of the *xel files by storing data in a SQL Server database. In principle, you should be able to move the files to another directory and import the data in a SQL Server database. The file in use cannot be moved, so you have to figure out a strategy to close the file in use and open a new one. Since you cannot enforce a rollover, at the moment you have to stop the session and restart a new one. You might lose events between stop and start, so you should do that in a nightly maintenance batch.
