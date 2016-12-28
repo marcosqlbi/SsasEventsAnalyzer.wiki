@@ -15,7 +15,8 @@ The file name you specify is automatically extended with a numeric suffix that m
 
 For the both scripts above, you might have to adapt the filename parameter, using an existing directory for the filename.
 
-If you want to stop the collection, you can use the following scripts.
+If you want to stop the collection, you can use the following scripts:
+
 **TraceQueryStop.xmla**: stop queries collection
 **TraceProcessStop.xmla**: stop processing events collection
 
